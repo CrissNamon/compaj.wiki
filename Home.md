@@ -1,6 +1,6 @@
 This is the home of the CompaJ Project - open source, cross-platform programming and numeric computing platform for math modelling.
 
-### Structure
+# Structure
 ___
 CompaJ has modular structure based on Maven modules.
 - [CompaJ Core](https://github.com/CrissNamon/compaj/tree/main/core)
@@ -14,13 +14,13 @@ CompaJ has modular structure based on Maven modules.
 - [CompaJ](https://github.com/CrissNamon/compaj/tree/main/gui)
     - CompaJ is a standalone application with GUI and many useful tools for CompaJ REPL.  
 
-### Learn
+# Learn
 ___
-#### Lang
+## Lang
 CompaJ uses Groovy under the hood with some tweaks. You can learn Groovy on its official [site](https://groovy-lang.org/documentation.html).
 
-#### Math
+## Math
 CompaJ uses [Apache Commons Math](https://commons.apache.org/proper/commons-math/userguide/index.html) library for math operations.
 
-#### Visualization
+## Visualization
 CompaJ uses widgets system for visualization in _WorkSpace_. Documentation will be released soon.
