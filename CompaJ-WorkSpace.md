@@ -2,7 +2,7 @@ WorkSpace tab contains visual widgets such as charts, tables, e.t.c.
 
 # Built-in widgets
 
-CompaJ can display charts, tables and other JavaX objects which are instances of `Node` class.
+CompaJ can display charts, tables and other JavaFX objects which are instances of `Node` class.
 
 To display some widget simply call: `CompaJ.addWorkSpaceWidget(WorkSpaceWidget)` in `Terminal` or `Editor` tab.
 
@@ -35,3 +35,17 @@ table = :TableBuilder // Create table
 
 CompaJ.addWorkSpaceWidget("Sin func table", table) // Add table widget
 ```
+
+# Creating widgets
+
+## JavaFX
+You can display any instance of JavaFX `Node`:
+
+```groovy
+myJavaFXNode = createNode() // Get your JavaFX node here
+CompaJ.addWorkSpaceWidget("MyWidget", myJavaFXNode) // Add myJavaFXNode as Widget with name "MyWidget"
+CompaJ.addWorkSpaceWidget(myJavaFXNode) // Add myJavaFXNode as Widget with default name
+```
+
+## WorkSpaceWidget
+You can create new widgets by implementing `WorkSpaceWidget` interface in your class. See example in [SIRModelWidget](https://github.com/CrissNamon/compaj/blob/main/gui/src/main/java/tech/hiddenproject/compaj/gui/widget/SIRModelWidget.java)
