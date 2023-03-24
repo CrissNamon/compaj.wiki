@@ -1,5 +1,8 @@
 This is the home of the CompaJ Project - open source, cross-platform programming and numeric computing platform for math modelling.
 
+<img width="640" alt="Compaj logo wide" src="https://user-images.githubusercontent.com/22001123/227656456-b43f3ef3-80d0-4c36-b5ef-d8e84e40ddcf.png">
+
+
 # Structure
 ___
 CompaJ has modular structure based on Maven modules.
