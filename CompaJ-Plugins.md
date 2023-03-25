@@ -20,4 +20,4 @@ java.lang.RuntimeException: Plugin not found: /plugins/compj-plugin-example-1.0-
 ```
 
 # Install in Desktop app
-In desktop app plugins are loaded from special folder. It locates in `${user.home}/CompaJ/plugins/`. All jar files must be placed there. They will be loaded automatically on startup.
+In desktop app plugins are loaded from special folder. It located in `${user.home}/CompaJ/plugins/`. All jar files must be placed there. They will be loaded automatically on startup.
