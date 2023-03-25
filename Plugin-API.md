@@ -105,5 +105,28 @@ Now `MyPlugin` will be available in CompaJ:
 5
 ```
 
+# Make your plugin visible to CompaJ
+CompaJ uses standard `ServiceLoader` from JDK. So to make your plugin visible you need to:
+1) Create resource folder if it doesn't exists
+2) Create META-INF folder
+3) Create services folder inside META-INF
+4) Create file with name `tech.hiddenproject.compaj.plugin.api.CompaJPlugin` and no extension
+5) Place all canonical (package + class name) provider (classes implement CompaJPlugin) class names on each new line
+
+Result structure should look like:
+
+```
+├── resources
+│   ├── META-INF
+│   │   ├── tech.hiddenproject.compaj.plugin.api.CompaJPlugin
+│
+```
+
+File content should look like this:
+```text
+tech.hiddenproject.plugin.example.MyPlugin
+tech.hiddenproject.plugin.example.AnotherPlugin
+```
+
 # Interact with other plugins
 To interact with other plugins and main CompaJ components you can use `EventPublisher`. All communication is based on Pub-Sub pattern where components can send events with payloads to some topics and subscribe on that events.
