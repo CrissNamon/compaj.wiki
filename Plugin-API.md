@@ -3,10 +3,10 @@ See status on [Trello board](https://trello.com/c/3fHcygk0/8-feature-2)
 
 Plugin API provides a way for developers to extend CompaJ system with new features.
 There are two ways to load plugins:
-- as compiled jar libs
+- as packaged jar libs
 - as raw source code
 
-# Compiled plugins
+# Packaged plugins
 
 ## Install
 
@@ -134,7 +134,7 @@ tech.hiddenproject.plugin.example.AnotherPlugin
 ```
 
 ## Loading
-Compiled plugins can be loaded as external libraries. Read about libraries loading [here](https://github.com/CrissNamon/compaj/wiki/External-libraries).
+Packaged plugins can be loaded as external libraries. Read about libraries loading [here](https://github.com/CrissNamon/compaj/wiki/External-libraries).
 
 # Raw plugins
 Raw plugins are raw source code files. This way is preferable, cause users can see source code and check it for danger code.
