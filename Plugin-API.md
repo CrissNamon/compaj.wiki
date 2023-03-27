@@ -130,3 +130,6 @@ tech.hiddenproject.plugin.example.AnotherPlugin
 
 # Interact with other plugins
 To interact with other plugins and main CompaJ components you can use `EventPublisher`. All communication is based on Pub-Sub pattern where components can send events with payloads to some topics and subscribe on that events.
+
+# GROOVY-3010 bug
+According to https://issues.apache.org/jira/browse/GROOVY-3010, Groovy ignores private modifier on class fields. In future it will be fixed with https://github.com/stansonhealth/ast-framework, but for now you can youse inner private classes to encapsulate fields.
