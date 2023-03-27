@@ -133,6 +133,9 @@ tech.hiddenproject.plugin.example.MyPlugin
 tech.hiddenproject.plugin.example.AnotherPlugin
 ```
 
+## Loading
+Compiled plugins can be loaded as external libraries. Read about libraries loading [here](https://github.com/CrissNamon/compaj/wiki/External-libraries).
+
 # Raw plugins
 Raw plugins are raw source code files. This way is preferable, cause users can see source code and check it for danger code.
 
