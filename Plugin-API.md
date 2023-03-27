@@ -2,10 +2,15 @@ Plugin API development is in progress.
 See status on [Trello board](https://trello.com/c/3fHcygk0/8-feature-2)
 
 Plugin API provides a way for developers to extend CompaJ system with new features.
+There are two ways to load plugins:
+- as compiled jar libs
+- as raw source code
 
-# Install
+# Compiled plugins
 
-## Build system
+## Install
+
+### Build system
 You can add Plugin API as a dependency in your maven, gradle, e.t.c project:
 
 ```xml
@@ -18,12 +23,12 @@ You can add Plugin API as a dependency in your maven, gradle, e.t.c project:
   <version>0.0.3</version>
 </dependency>
 ```
-## Manual
+### Manual
 To use Plugin API without build system just download latest release jar at releases page and include it in your project.
 
-# Provider class
+## Provider class
 
-## Creation
+### Creation
 Your plugin can contain provider class which will be created during loading process.
 Such class must meet the following requirements:
 - have constructor with no arguments
@@ -31,7 +36,7 @@ Such class must meet the following requirements:
 
 CompaJ creates instances of all provider classes, so you can run any actions in constructor.
 
-### Example
+#### Example
 ```java
 public class MyPlugin implements CompaJPlugin {
 
@@ -44,10 +49,10 @@ public class MyPlugin implements CompaJPlugin {
 }
 ```
 
-## Export
+### Export
 Providers can export other classes or themselves to CompaJ. It means that such classes will be auto imported in CompaJ environment and will be available for users by their names without explicit imports.
 
-### Exports
+#### Exports
 To export other classes use `@Exports(Class[])`. Assume we have some `MyClass`:
 ```java
 public class MyClass {
@@ -80,7 +85,7 @@ tech.hiddenproject.plugin.example.MyClass@56de6d6b
 3.141592653589793
 ```
 
-### ExportsSelf
+#### ExportsSelf
 Providers can export themselves with `@ExportSelf`:
 ```java
 @ExportsSelf
@@ -105,7 +110,7 @@ Now `MyPlugin` will be available in CompaJ:
 5
 ```
 
-# Make your plugin visible to CompaJ
+## Make your plugin visible to CompaJ
 CompaJ uses standard `ServiceLoader` from JDK. So to make your plugin visible you need to:
 1) Create resource folder if it doesn't exists
 2) Create META-INF folder
@@ -126,6 +131,63 @@ File content should look like this:
 ```text
 tech.hiddenproject.plugin.example.MyPlugin
 tech.hiddenproject.plugin.example.AnotherPlugin
+```
+
+# Raw plugins
+Raw plugins are raw source code files. This way is preferable, cause users can see source code and check it for danger code.
+
+## Development
+
+Raw plugins are Groovy/Java/CompaJ source code which will be compiled by CompaJ on startup. It has equal requirements as Java code:
+- each package is a different folder
+- file name must be same as class name
+- manual class imports required
+
+But unlike java programs CompaJ plugins can have many top-level classes in one file.
+
+Plugins are located in `${user.home}/CompaJ/plugins/`. Each plugin must be located inside it's own folder.
+
+### Example
+Assume we have package `tech.hiddenproject`. Plugin structure looks like this:
+
+```
+├── ${user.home}
+│   ├── CompaJ
+│   │   ├── plugins
+│   │   │   ├── tech
+│   │   │   │   ├── hiddenproject
+│   │   │   │   │   ├── Main.cjp //package tech.hiddenproject
+│   │   │   │   │   │   ├── myplugin
+│   │   │   │   │   │   │   ├── SomeClass.cjp // package tech.hiddenproject.myplugin
+```
+
+## Main class
+All plugins must have class called `Main`. It must be located in root plugin folder as `Main.cjp` file.
+Main class can have `public static void main(String... args)` function (as standard java program). It will be called on plugin loading.
+You also can import all other classes that should be imported in CompaJ, so users can use them without explicit import.
+
+
+
+### Example
+
+```java
+package pl
+import pl.TestPlugin // users can use just TestPlugin, without pl. prefix
+
+class Main {
+	static String s = "HI";
+	private static String s;
+	public static void main(args) { println s }
+	public static int q(args) {
+	  	MyPlugin.q(args)
+	}
+}
+
+class MyPlugin {
+	public static int q(arg) { 
+		arg * arg
+	}
+}
 ```
 
 # Interact with other plugins
