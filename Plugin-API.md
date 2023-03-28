@@ -1,6 +1,3 @@
-Plugin API development is in progress.
-See status on [Trello board](https://trello.com/c/3fHcygk0/8-feature-2)
-
 Plugin API provides a way for developers to extend CompaJ system with new features.
 There are two ways to load plugins:
 - as packaged jar libs
@@ -197,4 +194,4 @@ class MyPlugin {
 To interact with other plugins and main CompaJ components you can use `EventPublisher`. All communication is based on Pub-Sub pattern where components can send events with payloads to some topics and subscribe on that events.
 
 # GROOVY-3010 bug
-According to https://issues.apache.org/jira/browse/GROOVY-3010, Groovy ignores private modifier on class fields. In future it will be fixed with https://github.com/stansonhealth/ast-framework, but for now you can youse inner private classes to encapsulate fields.
+According to https://issues.apache.org/jira/browse/GROOVY-3010, Groovy ignores private modifier on class fields. In future it will be fixed with https://github.com/stansonhealth/ast-framework, but for now you can use inner private classes to encapsulate fields.
