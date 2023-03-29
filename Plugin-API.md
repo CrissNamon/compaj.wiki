@@ -195,3 +195,10 @@ To interact with other plugins and main CompaJ components you can use `EventPubl
 
 # GROOVY-3010 bug
 According to https://issues.apache.org/jira/browse/GROOVY-3010, Groovy ignores private modifier on class fields. In future it will be fixed with https://github.com/stansonhealth/ast-framework, but for now you can use inner private classes to encapsulate fields.
+
+# GUI
+
+Plugin API for Desktop app is still in development. For now CompaJ allow developers to add new menus on menu bar.
+
+## Menu
+See example of new menus creation [here](https://github.com/CrissNamon/compaj/blob/main/gui/src/main/java/tech/hiddenproject/compaj/gui/plugin/EpidemicModelPlugin.java) and [here](https://github.com/CrissNamon/compaj/blob/main/gui/src/main/java/tech/hiddenproject/compaj/gui/plugin/LocaleSwitchPlugin.java).
